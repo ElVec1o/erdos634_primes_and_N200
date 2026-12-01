@@ -61,7 +61,7 @@ others it starts at the apex (Section 4.3 of the paper).
 ## Credits (what is taken or adapted from others)
 
 * **M. Beeson and G. Rosu**, *Tiling a triangle into a prime number of congruent triangles* (preprint, 16 October 2026): the rigidity window (their Lemma 30), the trapezoid lemma for a stopped run (Lemma 32, p. 26), "how not to start a run" (Lemma 33, p. 28), the pigeonhole on the angles gamma at the ends of a side (Lemma 34, p. 30), and the row induction with the final counting of their Theorem 37 (p. 32). Our Theorems C and D' and Lemmas 32', 33', 34' and K for the target T(g) are adaptations of this method to gamma = 2 alpha (hand proofs, not formalized). Ours: the fan lemma at straight points, the two windows u and v, Lemma K.
-* **M. Beeson**, other papers: arXiv:1206.1974 (Thm 11.7, the case g = 1; the 1125-tiling, Herdt's, as the instance of the Herdt family); Triangle tiling I and III (including Thm 11 for the tiling at M = f); *No triangle can be cut into seven congruent triangles* (classification of the tile types); *Tiling an equilateral triangle*; *No prime tiling of an isosceles triangle*; with Y. X. Zhang, *Rationality of certain triangle tilings* (Lemma 3.5, Thm 5.2); with M. Laczkovich and Y. X. Zhang, Erdos Problem 633.
+* **M. Beeson**, other papers: arXiv:1206.1974 (Thm 11.7, the case g = 1; the 1125-tiling, Herdt's, as the instance of the Herdt family); Triangle tiling I and III (including Thm 11 for the tiling at M = f); *No triangle can be cut into seven congruent triangles* (classification of the tile types); *Tiling an equilateral triangle*; *No prime tiling of an isosceles triangle* (arXiv:2607.19572, since withdrawn); with Y. X. Zhang, *Rationality of certain triangle tilings* (Lemma 3.5, Thm 5.2); with M. Laczkovich and Y. X. Zhang, Erdos Problem 633.
 * **D. Paliy**: first public proof of the prime case (29 September 2026); the exclusions of 60, 105, 135, 154 (announced earlier; ours are independent Lean certificates); the tilings with 240, 312, 897, 990 and 4830 tiles; the five-piece layouts of the rows F3, F4 and S2; the collar, the trapezoid of six pieces and the seeds of the base-beta construction; the reduction notes (square-class obstructions, uniform sectors); the claim ledger.
 * **B. Herdt**: the 1125-tiling by (4,5,6) (published by Beeson); our macro-dissection family generalizes it.
 * **M. Laczkovich**: the classification of the pairs (triangle, tile), the conjugate-tilings method, and the macro-dissection of the 183-tiling that our branch gamma = 2 alpha construction reconstructs in general.
@@ -115,7 +115,7 @@ terms use Theorem 1.2. Section 6 of the paper gives the proof in stages: 143 is 
 is not (Proposition 6.2, Theorem 6.3, certificate of 1 326 256 nodes).
 
 **Theorem 1.4** (`thm:iso`; F). Let T have angles (α, β, 2π/3) with α/π irrational. Then no prime number of copies of T
-tiles an isosceles triangle that is not equilateral. (Beeson proves the same statement by a different argument.)
+tiles an isosceles triangle that is not equilateral. (Beeson stated this result, with a different argument, in arXiv:2607.19572; that preprint was withdrawn in version 2, 24 September 2026, with the author's note that Lemma 9 is not correct as stated.)
 
 **Theorem 1.5** (`thm:existence`; F; D. Paliy, M. Beeson). Let 1 ≤ e < f be coprime integers and M ≥ f. Then W_M(e,f)
 and T_M(e,f) can be cut into congruent triangles with sides (ef, f² − e², f²). The statement and the constructions are
@@ -231,7 +231,7 @@ of the set of tile counts still requires. No withdrawal or retraction notice is 
 | `.gitignore` | excludes build products (`lean/.lake/`, `rust/*/target/`, `rust/mrv2/out/`) and LaTeX auxiliary files |
 | `docs/` | `TALK.md`, `FAQ.md` |
 | `paper/` | `erdos634_v3W.tex`/`.pdf` (Paper W) and `erdos634_v3C.tex`/`.pdf` (companion), version 3.0, `erdos634_primes_and_N200.tex` and `.pdf` (the version 2.2 paper), `..._v1.tex` and `.pdf` (the first paper), `tiling143.pdf` (figure: the triangle (39,49,55) cut into 143 copies of (3,5,7)) |
-| `lean/` | the Lean 4 library `Erdos634`: `README.md` (build and map), `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `Erdos634.lean` (root), `Erdos634/` (4768 modules), `axioms/` (`#print axioms` for every declaration of the Lean map, one file per aggregate) |
+| `lean/` | the Lean 4 library `Erdos634`: `README.md` (build and map), `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, `Erdos634.lean` (root), `Erdos634/` (8524 modules), `axioms/` (`#print axioms` for every declaration of the Lean map, one file per aggregate) |
 | `code/` | `reproduce.sh` (one entry point: every check below, in order), `lakeserial.py` (serial, memory-guarded `lake` runner), `regen_cert.sh` (regenerates the large search certificates), `split_sound.py` (cuts a generated soundness module into parts), `r8/` (decoders and verifier driver of the R8 layouts) |
 | `data/` | `certificates/MANIFEST.tsv`, the manifest of the nine large search certificates that are not stored (and `certificates/trees/`, two search trees, gzipped); `witnesses/` (exact tilings of the 22 R8 values in `r8_exact/`; the 13 template tilings of release v1.15 in `template_exact/`; the 97 exact tilings of release v3.0 in `v3_exact/`: Theorem W, collar, macro pieces, Paliy's 4830) |
 | `data/registry/registry_tile_counts_TILING_EXISTS_5.0.tsv`, `data/witnesses/` | 117 new tile counts, witnesses (30 files) and regenerating recipes (version 5.0) |
@@ -417,9 +417,9 @@ Full instructions are in `lean/README.md`. Summary.
 
 ## Formalization status
 
-The Lean library `lean/Erdos634` has 4678 modules on disk (3597 written, including 43 hand-written files in `Refl/`; 1081 generated search certificates of moderate size in
-`Erdos634/Refl/M*.lean`; the seven largest certificates, 4462 generated modules and about 1.7 GB, are regenerated by
-`code/regen_cert.sh`). It contains no `sorry` and declares no axiom. Exactly two modules contain a `native_decide` call: `Draft/NogoCount37.lean` (`nogoCount37_eq_10560`, `nogoGammaJunctions_eq_7`) and `Draft/PropNorm.lean` (`count_144`); both are imported by `Erdos634.All`, so `lake build Erdos634.All` builds them with `Lean.ofReducible`/`Lean.reduceBool`. No declaration cited by the paper depends on them: `axioms/*.lean` list only the three standard axioms for every cited declaration, and `code/axiom_gate.py` (run by `code/reproduce.sh`) fails otherwise. In particular the closures of the headline theorems (primes, the counts up to 200, Theorem D') contain neither module. The modules are grouped
+The Lean library `lean/Erdos634` has 8524 `.lean` files under `Erdos634/` in this repository (among them 43 other files in `Refl/` and 1081 generated search certificates of moderate size in
+`Erdos634/Refl/M*.lean`); the seven largest certificates, 4462 generated modules and about 1.7 GB, are regenerated by
+`code/regen_cert.sh`). It contains no `sorry` and declares no axiom. Since version 6.0 no module in this repository contains a `native_decide` call (source scan, comments excluded): `count_144` in `Draft/PropNorm.lean` is proved by `decide +kernel`, and the two `native_decide` theorems of `Draft/NogoCount37.lean` were removed (see `RELEASE_NOTES_v6.0.md`). `axioms/*.lean` print the axioms of the cited declarations, and `code/axiom_gate.py` (run by `code/reproduce.sh`) fails on any other than the three standard ones. The modules are grouped
 in aggregates that do not import one another, because one `lean` process for their union would need too much memory:
 
 | aggregate | modules | contents |
@@ -575,8 +575,8 @@ Table 3.
 
 ## Data provenance
 
-`data/` contains one file, `data/certificates/MANIFEST.tsv`: one row per large search certificate that is not stored. The
-witness tilings (the positive results) are not in `data/`; each is a Lean module with exact coordinates in a ring
+`data/` contains `certificates/` (among them `MANIFEST.tsv`: one row per large search certificate that is not stored), `witnesses/`, `registry/`, `census/` and `wgap_bulk_2026-11-18/` (see the file map above). Of the
+witness tilings (the positive results) listed next, the Lean forms are modules with exact coordinates in a ring
 (1/d)Z[√K], checked by the kernel, in `lean/Erdos634/R*Tiling*.lean`. Provenance of the tilings, as attributed in the
 paper (Sections 6.1 and 8.2): the tilings with 28 and 77 tiles by Beeson; those of the triangle (36,36,63) with 189 tiles
 and of (21,55,56) with 88 tiles were exhibited by Harries; the 126-tiling is W_3(2,3), the case (2,3) of Theorem 7.1
