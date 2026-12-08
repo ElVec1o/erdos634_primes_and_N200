@@ -117,3 +117,24 @@
 **A38. Why is the number of known tile counts missing?** It has not been reconciled value by value against exact verification and Paliy's repository since v3.1.
 
 **A39. Does this change the prime case?** No. Dates: Paliy 29 September 2026; our release 15 October 2026; Beeson-Rosu arXiv:2607.23453 v2 16 October, v3 21 October 2026. Parallel works; we claim nothing about their proof, and no announcement of the prime case is made here.
+
+# FAQ, additions for v7.0
+
+**Is Erdős Problem 634 solved?** No. The theorem decides each N from 1 to 400 and says nothing about larger N.
+
+**Were you the first to decide these values?** Not for many of them. D. Paliy classified every N up to 283 on
+19 November 2026, and also published an exclusion for 329; others published 332 (25 November) and 284 and a census to 300 (8 December). We know of no earlier
+public statement covering every N up to 400, and have not searched exhaustively.
+
+**What does "in Lean" mean here?** The Lean kernel accepted a proof of the formal statement with the three standard
+axioms. It does not mean that a person outside the project has compared that statement with the question, or read the
+proofs. The statement and its definitions are short and are printed in the release notes so that you can compare them.
+
+**Do you trust the search programs or the SAT solver?** No. Their output is replayed by checkers whose soundness is a
+Lean theorem.
+
+**Can I reproduce it?** The sources are complete. They have not been rebuilt on the public tree or from scratch, the
+build is large (about 9 GB for the final file) and its total time has not been measured.
+
+**What would a smallest hand-checkable instance be?** N = 7 is not a tile count (M. Beeson) and N = 5 = 1 + 4 is one
+(the right triangle with legs 1 and 2).

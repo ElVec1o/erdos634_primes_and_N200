@@ -95,3 +95,11 @@ Names changed in the paper: sector facts (SF1)-(SF3); cases (J), (gamma), (Z), (
 # Version 4.0 addendum (2026-10-22), one slide, 3 min
 
 **Slide 21. The band theorem (3 min).** For coprime 2 <= e < f, M >= 2, f <= 2Me < f + e: T_M(e,f) has no dissection into copies of (ef, f^2-e^2, f^2) (Lean, internal audit only; Lean files in the public repository "Formalizing triangle tiling in Lean"). Registry extract of 3,204 instances; census 200,282 excluded / 62,421 undecided (+918). Not covered: d >= e, e = 1. Credits: Laczkovich, Beeson, Beeson-Zhang (method), Beeson-Rosu, Paliy. Prime case unchanged; dates as in the notes.
+
+# Talk, one added slide for v7.0
+
+**Every N up to 400.** 197 values are tile counts, 203 are not. One Lean statement, no hypothesis. Show the definition
+of a congruent dissection. Say first: many values were published earlier by others (Paliy to 283); all checks of ours
+are internal. Yes side: classical forms (164 values) and 33 further values by explicit tilings or families and their
+square multiples. No side: arithmetic conditions from the classification, and for a few values certificates replayed in
+the kernel. Open: everything above 400 in general.

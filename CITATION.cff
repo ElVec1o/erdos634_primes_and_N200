@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Congruent dissections of a triangle: prime counts, the counts up to 200, and a family of isosceles targets"
-version: "6.0"
-date-released: "2026-11-18"
+title: "Congruent dissections of a triangle: prime counts, the counts up to 400, and a family of isosceles targets"
+version: "7.0"
+date-released: "2026-12-08"
 doi: "10.5281/zenodo.23400433"
 authors:
   - family-names: Bonfioli
