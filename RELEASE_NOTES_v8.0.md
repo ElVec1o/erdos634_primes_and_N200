@@ -56,8 +56,8 @@ not a tile count. For these 141 squarefree values the condition was evaluated by
 reproduced its effect; it too calls the new module unaudited. The rest of the chain rests on internal audits of
 varying completeness. No outside check.
 
-**732: proved (computer-assisted proof; proof stream verified by `e4bverify`; Lean formalization in progress).** 732 is
-not a tile count. This is not a Lean theorem. The proof has two parts.
+**732: proved (computer-assisted proof; proof stream verified by `e4bverify`, `e4verify` and `indepq`; Lean
+formalization in progress).** 732 is not a tile count. This is not a Lean theorem. The proof has two parts.
 
 1. *Reduction (Lean).* `Erdos634.Draft.Wk732.cell732_iff` (`cert732/Wk732Reduction.lean`, built, axioms `propext`,
    `Classical.choice`, `Quot.sound`): 732 is not a tile count if and only if the triangle with sides (1098, 1024, 1024)
@@ -65,10 +65,10 @@ not a tile count. This is not a Lean theorem. The proof has two parts.
 2. *That case (computer).* A search program wrote a proof stream that no tiling of that triangle by that tile exists.
    The stream is the asset `cell732.cdt2.zst` (1,349,154,042 bytes), SHA-256
    `46bc8a81edc40864c997bc0d06aaf52cbb0a63c3ddcd6d91abd93f40d6849c87`.
-   Checkers that have passed it (9 December): `e4bverify` (on the stored stream) and `e4verify` (the same stream with the
-   segment lines removed). Both are exact-arithmetic programs separate from the search program, written in this project;
-   `e4bverify` is `e4verify` with a rule for segmented streams, so they are **not independent of each other**. A third,
-   separately written checker (`indepq`) had not finished when this was written and is not counted. No outside check.
+   Checkers that have passed it (9 December): `e4bverify` (on the stored stream), `e4verify` (the same stream with the
+   segment lines removed) and `indepq`, a separately written checker. All are exact-arithmetic programs separate from
+   the search program and written in this project; `e4bverify` is `e4verify` with a rule for segmented streams, so
+   those two are not independent of each other. No outside check.
 
 Lean certification of this case is in progress; until it is finished, 732 is not a Lean theorem and is not counted among
 the Lean results.
