@@ -24,9 +24,10 @@ assistance and is **not** a Lean theorem.
 | not a tile count | one Lean theorem whose hypothesis was evaluated by a Rust program | 141 |
 | not a tile count (732) | computer-assisted proof: checked proof stream; Lean formalization in progress, not a Lean theorem | 1 |
 
-**Not all of these are new to the literature.** 164 of the 505 (125 tile counts, 39 exclusions) were published, or follow
-from results published by others, before this release (below). For the other 341 (226 tile counts, 115 exclusions) we
-found no earlier publication in the sources we checked. We claim no more than that.
+**Not all of these are new to the literature.** 127 of the 505 (125 tile counts, 2 exclusions) were published, or
+follow from results published by others, before we had published them (below). For the other 378 (226 tile counts,
+152 exclusions) we found no earlier publication in the sources we checked. We claim no more than that. 37 of the
+exclusions follow from our own theorem published in v6.0 on 18 November 2026 (below).
 
 ## Evidence
 
@@ -95,15 +96,20 @@ Tile counts (125 of our 351):
 * **nil-commits** (`erdos634-n236`, 25 November 2026): 43 of our tile counts in all (the 28 above and 15 others). 35 of
   our files rebuild constructions stated there, with our own code.
 
-Exclusions (39 of our 154):
+Exclusions (2 of our 154):
 
-* **D. Paliy, large-prime-factor theorem** (19 November 2026): 26.
-* **D. Paliy, prime-product classification** (20 November 2026; products of two primes, and 3pq): 11.
 * **D. Paliy, 20 November 2026:** 517 (adjacent-alpha manuscript, which needs v ≥ 4; here v = 6), and 455 (his exclusion
   of the equilateral triangle of side 455 with tile (13, 35, 43) closes the one case left after this project's earlier
   arithmetic). For both we give our own Lean theorem.
 
 These are stated by their author at manuscript level, with named inputs. No result of others that we tested covers 732.
+
+**37 exclusions covered by our v6.0 theorem first.** They are in the program-evaluated class above: each follows from
+`Erdos634.Draft.NSQM.not_tileCount_of_conditionsNSQzFixIso`, published in v6.0 on 18 November 2026 (the module files
+are unchanged), once its condition is evaluated for the value. v6.0 did not list these values; we list them here.
+D. Paliy published independent results covering them afterwards: the large-prime-factor theorem (19 November, 26
+values) and the prime-product classification (20 November, 11 values). Those are his results, proved by his own
+methods.
 
 Also checked: the nil-commits repositories, `maddog107/erdos-634-n284` (covers N ≤ 300 only), and the existence theorems
 of M. Beeson, arXiv:1206.2229 (explicit statements as in v5; v6 read only in part). This was not an exhaustive search. A
