@@ -2,6 +2,10 @@
 
 [![DOI](https://zenodo.org/badge/1420385447.svg)](https://doi.org/10.5281/zenodo.23400433)
 
+## Release v8.0: census update (9 December 2026)
+
+505 further values of N with 400 < N <= 10^6 decided (351 tile counts, 154 not), one row per value in `data/TABLE_v8.0.tsv`. 164 of them were published by others first. 732 rests on a computer-assisted proof, not yet formalized in Lean. Internal checks only. Details, evidence classes, priority and credits: `RELEASE_NOTES_v8.0.md`.
+
 ## Release v7.0: the tile counts up to 400
 
 `Erdos634.Draft.Wk101.tileCount_iff_le_400` states, for every 1 <= N <= 400, whether N is a tile count (197 are, 203 are
