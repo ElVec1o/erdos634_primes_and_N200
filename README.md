@@ -2,9 +2,9 @@
 
 [![DOI](https://zenodo.org/badge/1420385447.svg)](https://doi.org/10.5281/zenodo.23400433)
 
-## Release v8.0: census update (9 December 2026)
+## Releases v8.0 and v8.1: census update (9 December 2026)
 
-505 further values of N with 400 < N <= 10^6 decided (351 tile counts, 154 not), one row per value in `data/TABLE_v8.0.tsv`. 127 of them were published by others first; 37 exclusions follow from our v6.0 theorem of 18 November. 732 rests on a computer-assisted proof, not yet formalized in Lean. Internal checks only. Details, evidence classes, priority and credits: `RELEASE_NOTES_v8.0.md`.
+505 further values of N with 400 < N <= 10^6 decided (351 tile counts, 154 not), one row per value in `data/TABLE_v8.1.tsv`. 127 of them were published by others first; 37 exclusions follow from our v6.0 theorem of 18 November. 732, computer-assisted in v8.0, is a Lean theorem since v8.1. Internal checks only. Details, evidence classes, priority and credits: `RELEASE_NOTES_v8.1.md`.
 
 ## Release v7.0: the tile counts up to 400
 
